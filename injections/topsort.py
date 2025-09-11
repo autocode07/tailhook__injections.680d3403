@@ -33,7 +33,6 @@ def topologically_sorted(objects):
                     })
 
     while queue:
-        obj = queue.popleft()
         yield objects[obj]
 
         for dep in backrefs.pop(obj, ()):
@@ -52,7 +51,6 @@ def topologically_sorted(objects):
 
         queue = deque(set(refs) - set(backrefs))
         while queue:
-            obj = queue.popleft()
 
             for dep in refs[obj]:
                 cur_refs = backrefs[dep]
