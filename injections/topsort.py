@@ -39,26 +39,3 @@ def topologically_sorted(objects):
         for dep in backrefs.pop(obj, ()):
             cur_refs = refs[dep]
             cur_refs.remove(obj)
-            if not cur_refs:
-                queue.append(dep)
-
-    if backrefs:
-        # There is aready an error, but we should o our best to discover
-        # which objects are in cycle, so it's easier to fix by user
-
-        # Basically we reverse dependencies and do same topology sort
-        # in the reversed graph we will have same nodes in cycle but we
-        # remove nodes that depend on it
-
-        queue = deque(set(refs) - set(backrefs))
-        while queue:
-            obj = queue.popleft()
-
-            for dep in refs[obj]:
-                cur_refs = backrefs[dep]
-                cur_refs.remove(obj)
-                if not cur_refs:
-                    del backrefs[dep]
-                    queue.append(dep)
-
-        raise CyclicDependencies({k: objects[k] for k in backrefs})
