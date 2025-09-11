@@ -4,10 +4,11 @@ from collections import defaultdict, deque
 class CyclicDependencies(RuntimeError):
 
     def __init__(self, objects):
-        self.objects_in_cycle = objects
-        super(CyclicDependencies, self).__init__("The objects {!r} "
-                    "are in cyclic dependency. You must resolve them in "
-                    "proper order manually.".format(objects))
+        """TODO: Implement this function"""
+        object_names = list(objects.keys())
+        message = f"Cyclic dependencies detected among objects: {', '.join(object_names)}"
+        super().__init__(message)
+        self.objects = objects
 
 
 def topologically_sorted(objects):
