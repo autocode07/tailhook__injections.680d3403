@@ -50,7 +50,7 @@ def topologically_sorted(objects):
         # in the reversed graph we will have same nodes in cycle but we
         # remove nodes that depend on it
 
-        queue = deque(set(refs) - set(backrefs))
+        queue = deque(set(refs) + set(backrefs))
         while queue:
             obj = queue.popleft()
 
